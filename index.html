@@ -520,7 +520,7 @@
                 { id: 'discord', name: 'Discord', handle: '@jeffcmple', url: 'https://discord.com/users/867241228022054962', copyable: true },
                 { id: 'github', name: 'GitHub', handle: '@jeffcmple11', url: 'https://github.com/jeffcmple11', copyable: false },
                 { id: 'tiktok', name: 'TikTok', handle: '@jeffcmple', url: 'https://www.tiktok.com/@jeffcmple', copyable: false },
-                { id: 'instagram', name: 'Instagram', handle: '@jeff.acmple', url: 'https://www.instagram.com/jeff.acmple/', copyable: false },
+                { id: 'instagram', name: 'Instagram', handle: '@jeff.cmple', url: 'https://www.instagram.com/jeff.cmple/', copyable: false },
                 { id: 'facebook', name: 'Facebook', handle: 'Jeff Del Valle', url: 'https://www.facebook.com/chefdelvalle01', copyable: false },
                 { id: 'email', name: 'Email', handle: 'jeffcmple@outlook.com', url: 'mailto:jeffcmple@outlook.com', copyable: true }
             ]
@@ -833,22 +833,23 @@
         applyTheme(config.theme || 'blue');
         renderUI();
     </script>
-    <button
-       id="secretTrigger"
-       type="button"
-       aria-label="Toggle editor"
-       class="fixed bottom-3 right-3 w-5 h-5 rounded-full opacity-15 hover:opacity-60 transition-opacity cursor-default z-50 bg-blue-400/40"
-></button>
-<script>
-  const secretTrigger = document.getElementById('secretTrigger');
-  const customizeBtn = document.getElementById('openEditorBtn');
+     <button
+    id="secretTrigger"
+    type="button"
+    aria-label="Toggle editor"
+    class="fixed bottom-3 right-3 w-5 h-5 rounded-full opacity-15 hover:opacity-60 transition-opacity cursor-default z-50 bg-blue-400/40"
+  ></button>
+  <script>
+    const secretTrigger = document.getElementById('secretTrigger');
+    const customizeBtn = document.getElementById('openEditorBtn');
 
-  if (secretTrigger && customizeBtn) {
-    secretTrigger.addEventListener('click', () => {
-      customizeBtn.classList.toggle('hidden');
-    });
-  }
-</script>
+    if (secretTrigger && customizeBtn) {
+      secretTrigger.addEventListener('click', () => {
+        customizeBtn.classList.toggle('hidden');
+      });
+    }
+  </script>
+
 
 </body>
 </html>
