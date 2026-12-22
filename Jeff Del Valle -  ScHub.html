@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeff Del Valle | Socials</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+
+        :root {
+            --accent-primary: #3b82f6;
+            --accent-secondary: #00d4ff;
+            --accent-glow: rgba(0, 212, 255, 0.25);
+            --accent-border: rgba(59, 130, 246, 0.35);
+            --accent-border-hover: rgba(0, 212, 255, 0.8);
+            --orb-1: rgba(37, 99, 235, 0.28);
+            --orb-2: rgba(0, 212, 255, 0.18);
+            --orb-3: rgba(29, 78, 216, 0.22);
+        }
+
+        [data-theme="cyan"] {
+            --accent-primary: #06b6d4;
+            --accent-secondary: #67e8f9;
+            --accent-glow: rgba(103, 232, 249, 0.28);
+            --accent-border: rgba(6, 182, 212, 0.38);
+            --accent-border-hover: rgba(103, 232, 249, 0.85);
+            --orb-1: rgba(6, 182, 212, 0.25);
+            --orb-2: rgba(34, 211, 238, 0.22);
+            --orb-3: rgba(14, 116, 144, 0.25);
+        }
+
+        [data-theme="cobalt"] {
+            --accent-primary: #4f46e5;
+            --accent-secondary: #60a5fa;
+            --accent-glow: rgba(79, 70, 229, 0.35);
+            --accent-border: rgba(99, 102, 241, 0.38);
+            --accent-border-hover: rgba(96, 165, 250, 0.85);
+            --orb-1: rgba(67, 56, 202, 0.3);
+            --orb-2: rgba(59, 130, 246, 0.2);
+            --orb-3: rgba(49, 46, 129, 0.35);
+        }
+
+
+        :root {
+            --bg-gradient: linear-gradient(160deg, #060a14 0%, #090e1c 50%, #0b1120 100%);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-heading-start: #ffffff;
+            --card-bg: rgba(15, 23, 42, 0.55);
+            --card-bg-hover: rgba(17, 27, 50, 0.72);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --modal-backdrop: rgba(2, 6, 23, 0.75);
+            --input-bg: rgba(15, 23, 42, 0.9);
+            --input-border: rgba(51, 65, 85, 0.8);
+            --orb-opacity: 1;
+        }
+
+        html.light {
+            --bg-gradient: linear-gradient(160deg, #f0f6ff 0%, #e6f0ff 50%, #f8fbff 100%);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-heading-start: #0f172a;
+            --accent-primary: #2563eb;
+            --accent-secondary: #0284c7;
+            --accent-glow: rgba(37, 99, 235, 0.22);
+            --accent-border: rgba(37, 99, 235, 0.2);
+            --accent-border-hover: rgba(2, 132, 199, 0.65);
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-bg-hover: rgba(255, 255, 255, 0.92);
+            --card-shadow: 0 10px 30px rgba(37, 99, 235, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            --grid-line: rgba(37, 99, 235, 0.06);
+            --modal-backdrop: rgba(15, 23, 42, 0.35);
+            --input-bg: rgba(255, 255, 255, 0.95);
+            --input-border: rgba(148, 163, 184, 0.5);
+            --orb-1: rgba(59, 130, 246, 0.22);
+            --orb-2: rgba(14, 165, 233, 0.18);
+            --orb-3: rgba(99, 102, 241, 0.15);
+            --orb-opacity: 0.75;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.45s ease, color 0.35s ease;
+        }
+
+
+        .bg-grid {
+            background-size: 38px 38px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 40%, transparent 100%);
+            transition: background-image 0.4s ease;
+        }
+
+        /* Animated Glowing Orbs */
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(28px, -36px) scale(1.06); }
+            66% { transform: translate(-22px, 24px) scale(0.95); }
+        }
+
+        .orb {
+            filter: blur(85px);
+            opacity: var(--orb-opacity);
+            animation: floatOrb 18s ease-in-out infinite;
+            transition: background 0.6s ease, opacity 0.45s ease;
+        }
+
+
+        .bg-grid {
+            background-size: 38px 38px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 40%, transparent 100%);
+        }
+
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(28px, -36px) scale(1.06); }
+            66% { transform: translate(-22px, 24px) scale(0.95); }
+        }
+
+        .orb {
+            filter: blur(85px);
+            animation: floatOrb 18s ease-in-out infinite;
+            transition: background 0.6s ease;
+        }
+        .orb-delay { animation-delay: -6s; animation-duration: 22s; }
+        .orb-delay-2 { animation-delay: -12s; animation-duration: 25s; }
+
+
+        @keyframes ringPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--accent-glow), 0 0 24px var(--accent-glow);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(0, 212, 255, 0), 0 0 38px var(--accent-glow);
+            }
+        }
+        .avatar-ring {
+            animation: ringPulse 3.2s infinite ease-in-out;
+            border: 2px solid var(--accent-secondary);
+        }
+
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--accent-border);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease,
+                        background 0.35s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: var(--card-bg-hover);
+            border-color: var(--accent-border-hover);
+            box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.18),
+                        0 0 22px -2px var(--accent-glow),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+
+        .accent-text {
+            color: var(--accent-secondary);
+        }
+        .accent-gradient-text {
+            background: linear-gradient(135deg, var(--text-heading-start) 25%, var(--accent-secondary) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .accent-bg {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+
+        .mode-icon {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        html.light .icon-moon { transform: rotate(90deg) scale(0); opacity: 0; position: absolute; }
+        html.light .icon-sun { transform: rotate(0deg) scale(1); opacity: 1; }
+        html:not(.light) .icon-sun { transform: rotate(-90deg) scale(0); opacity: 0; position: absolute; }
+        html:not(.light) .icon-moon { transform: rotate(0deg) scale(1); opacity: 1; }
+
+
+        html.light .text-white { color: #0f172a !important; }
+        html.light .text-slate-200 { color: #1e293b !important; }
+        html.light .text-slate-300, html.light .text-slate-300\/90 { color: #334155 !important; }
+        html.light .text-slate-400 { color: #475569 !important; }
+        html.light .bg-slate-900\/90, html.light .bg-slate-950\/90, html.light .bg-slate-900\/95 { background-color: rgba(255, 255, 255, 0.9) !important; }
+        html.light .bg-slate-800\/80, html.light .bg-slate-800\/70 { background-color: rgba(226, 232, 240, 0.75) !important; }
+        html.light .bg-slate-900\/60 { background-color: rgba(241, 245, 249, 0.85) !important; }
+        html.light .bg-slate-950\/50 { background-color: rgba(241, 245, 249, 0.75) !important; }
+        html.light .border-slate-700\/80, html.light .border-slate-700\/70, html.light .border-slate-700\/60, html.light .border-slate-800\/80, html.light .border-slate-800\/90, html.light .border-slate-800\/70 { border-color: rgba(148, 163, 184, 0.35) !important; }
+        html.light #editorModal { background-color: var(--modal-backdrop) !important; }
+        html.light #editorForm input, html.light #editorForm textarea { background-color: var(--input-bg) !important; border-color: var(--input-border) !important; color: #0f172a !important; }
+        html.light #saveEditorBtn { color: #ffffff !important; }
+        html.light #featuredCard .w-12 svg { color: #ffffff !important; }
+
+
+        #toast {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute inset-0 bg-grid"></div>
+        <div class="orb absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full" style="background: var(--orb-1);"></div>
+        <div class="orb orb-delay absolute top-1/3 -right-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full" style="background: var(--orb-2);"></div>
+        <div class="orb orb-delay-2 absolute -bottom-24 left-1/3 w-72 h-72 sm:w-96 sm:h-96 rounded-full" style="background: var(--orb-3);"></div>
+    </div>
+
+    <header class="w-full max-w-2xl mx-auto px-4 pt-5 flex items-center justify-between">
+
+        <button id="shareBtn" type="button" class="glass-card rounded-full px-3.5 py-2 text-xs font-medium text-slate-200 flex items-center gap-2 hover:text-white active:scale-95">
+            <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+
+            <button id="modeToggleBtn" type="button" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode" class="glass-card relative rounded-full w-9 h-9 flex items-center justify-center text-slate-200 hover:text-white active:scale-95">
+
+                <svg class="mode-icon icon-sun w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+
+                <svg class="mode-icon icon-moon w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <button id="openEditorBtn" type="button" class="glass-card rounded-full px-3.5 py-2 text-xs font-medium text-slate-200 flex items-center gap-2 hover:text-white active:scale-95">
+                <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span>Customize</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-2xl mx-auto px-4 pt-6 pb-12">
+
+        <section class="flex flex-col items-center text-center mb-8">
+
+            <div class="relative mb-5">
+                <div id="avatarWrapper" class="avatar-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-slate-900/90 flex items-center justify-center overflow-hidden">
+
+                </div>
+
+                <div id="statusBadge" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-950/90 border border-slate-700/80 backdrop-blur-md px-2.5 py-0.5 rounded-full shadow-lg whitespace-nowrap">
+                    <span class="relative flex h-2 w-2">
+                        <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                    </span>
+                    <span id="profileStatusText" class="text-[11px] font-medium text-slate-200 tracking-wide">Building</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 group">
+                <h1 id="profileName" class="font-display text-2xl sm:text-3xl font-bold tracking-tight accent-gradient-text">
+                    Jeff Del Valle
+                </h1>
+                <button id="quickEditNameBtn" title="Edit Profile" type="button" class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-lg hover:bg-slate-800/80 text-slate-400 hover:text-cyan-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Handle & Location -->
+            <p id="profileHandle" class="text-xs sm:text-sm font-medium accent-text mt-1 tracking-wide">@jeffdelvalle</p>
+
+            <!-- Bio / Tagline -->
+            <p id="profileBio" class="text-sm sm:text-[15px] text-slate-300/90 max-w-md mt-3 leading-relaxed">
+                Let's connect!
+            </p>
+        </section>
+
+        <!-- Featured Project Slot -->
+        <section id="featuredSection" class="mb-7">
+            <div class="flex items-center justify-between px-1 mb-2.5">
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Featured Project</h2>
+                <span class="text-[11px] accent-text font-medium">Spotlight</span>
+            </div>
+            <a id="featuredCard" href="#" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group relative overflow-hidden">
+                <!-- Subtle top shimmer line -->
+                <div class="absolute inset-x-0 top-0 h-[1px] opacity-70" style="background: linear-gradient(90deg, transparent, var(--accent-secondary), transparent);"></div>
+                
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl accent-bg flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/40 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h3 id="featuredTitle" class="font-display font-semibold text-base sm:text-lg text-white truncate">My Portfolio</h3>
+                        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">New</span>
+                    </div>
+                    <p id="featuredDesc" class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">Explore my latest apps, designs, and digital products.</p>
+                </div>
+
+                <div class="w-9 h-9 rounded-full bg-slate-800/70 border border-slate-700/60 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:border-cyan-400/60 transition-colors shrink-0">
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </div>
+            </a>
+        </section>
+
+        <!-- Social Links Section -->
+        <section>
+            <div class="flex items-center justify-between px-1 mb-2.5">
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Connect With Me</h2>
+                <span class="text-[11px] text-slate-500">Tap copy on Discord / Email</span>
+            </div>
+
+            <!-- Links Container (Populated by JS) -->
+            <div id="linksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Dynamic Cards -->
+            </div>
+        </section>
+
+        <!-- Footer with Theme Accent Toggle -->
+        <footer class="mt-12 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 mr-1">Accent:</span>
+                <button data-theme-btn="blue" type="button" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white transition-all">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                    <span>Electric</span>
+                </button>
+                <button data-theme-btn="cyan" type="button" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white transition-all">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                    <span>Ice Cyan</span>
+                </button>
+                <button data-theme-btn="cobalt" type="button" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white transition-all">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                    <span>Cobalt</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                &copy; <span id="year">2024</span> <span id="footerName">Jeff Del Valle</span>
+            </p>
+        </footer>
+    </main>
+
+    <!-- Customize / Edit Links Modal -->
+    <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+        <div class="glass-card w-full max-w-xl max-h-[88vh] rounded-3xl flex flex-col overflow-hidden border border-cyan-500/30 shadow-2xl">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-lg font-bold text-white">Customize Social Hub</h2>
+                    <p class="text-xs text-slate-400">Changes are saved automatically to your browser.</p>
+                </div>
+                <button id="closeEditorBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 flex items-center justify-center text-slate-300 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Form Body -->
+            <form id="editorForm" class="p-6 overflow-y-auto custom-scroll space-y-6 flex-1">
+                <!-- Profile Fields -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider accent-text">Profile Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Display Name</label>
+                            <input id="inputName" type="text" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Handle</label>
+                            <input id="inputHandle" type="text" placeholder="@username" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Status Badge</label>
+                            <input id="inputStatus" type="text" placeholder="Online / Building" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Avatar Image URL (optional)</label>
+                            <input id="inputAvatar" type="url" placeholder="https://... (blank = monogram)" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Short Bio</label>
+                        <textarea id="inputBio" rows="2" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Featured Project Fields -->
+                <div class="space-y-3 pt-4 border-t border-slate-800/80">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider accent-text">Featured Project</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Title</label>
+                            <input id="inputFeaturedTitle" type="text" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Project URL</label>
+                            <input id="inputFeaturedUrl" type="url" placeholder="https://..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Description</label>
+                        <input id="inputFeaturedDesc" type="text" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <!-- Social Links Fields (Populated Dynamically) -->
+                <div class="space-y-3 pt-4 border-t border-slate-800/80">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider accent-text">Social Links</h3>
+                    <div id="socialInputsContainer" class="space-y-3"></div>
+                </div>
+            </form>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-800/80 flex items-center justify-between gap-3 bg-slate-950/50">
+                <button id="resetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-rose-300 hover:text-rose-200 hover:bg-rose-500/10 transition-colors">
+                    Reset Defaults
+                </button>
+                <div class="flex items-center gap-2">
+                    <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="saveEditorBtn" type="submit" form="editorForm" class="accent-bg px-5 py-2 rounded-xl text-xs font-semibold text-slate-950 shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sleek Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 bg-slate-900/95 border border-cyan-400/50 backdrop-blur-lg px-4 py-2.5 rounded-full shadow-2xl shadow-cyan-950/60">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span id="toastMessage" class="text-xs font-medium text-white">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'social_hub_config_v2';
+
+        // Default Configuration
+        const defaultConfig = {
+            theme: 'blue',
+            mode: 'dark',
+            profile: {
+                name: 'Jeff Del Valle',
+                handle: '@jeffcmple',
+                status: 'Building',
+                bio: "Developer, creator & digital builder. Crafting clean web experiences, tools, and content. Let's connect!",
+                avatarUrl: ''
+            },
+            featured: {
+                title: 'My Portfolio & Storefront',
+                desc: 'Explore my latest apps, designs, and digital products.',
+                url: 'https://localhost8000.com/'
+            },
+            links: [
+                { id: 'discord', name: 'Discord', handle: '@jeffcmple', url: 'https://discord.com/users/867241228022054962', copyable: true },
+                { id: 'github', name: 'GitHub', handle: '@jeffcmple11', url: 'https://github.com/jeffcmple11', copyable: false },
+                { id: 'tiktok', name: 'TikTok', handle: '@jeffcmple', url: 'https://www.tiktok.com/@jeffcmple', copyable: false },
+                { id: 'instagram', name: 'Instagram', handle: '@jeff.acmple', url: 'https://www.instagram.com/jeff.acmple/', copyable: false },
+                { id: 'facebook', name: 'Facebook', handle: 'Jeff Del Valle', url: 'https://www.facebook.com/chefdelvalle01', copyable: false },
+                { id: 'email', name: 'Email', handle: 'jeffcmple@outlook.com', url: 'mailto:jeffcmple@outlook.com', copyable: true }
+            ]
+        };
+
+        // Crisp Inline SVG Icons
+        const socialIcons = {
+            discord: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`,
+            github: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
+            tiktok: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+            instagram: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+            facebook: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`,
+            email: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`
+        };
+
+        // Load or Initialize Config
+        let config = loadConfig();
+
+        function loadConfig() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return {
+                        ...defaultConfig,
+                        ...parsed,
+                        profile: { ...defaultConfig.profile, ...(parsed.profile || {}) },
+                        featured: { ...defaultConfig.featured, ...(parsed.featured || {}) },
+                        links: Array.isArray(parsed.links) && parsed.links.length
+                            ? parsed.links.filter(link => link.id !== 'youtube' && link.id !== 'x')
+                            : defaultConfig.links
+                    };
+                }
+            } catch (e) {
+                console.warn('Could not read localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultConfig));
+        }
+
+        function saveConfig() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+            } catch (e) {
+                console.warn('Could not save to localStorage:', e);
+            }
+        }
+
+        // Apply Accent Theme
+        function applyTheme(themeName) {
+            config.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-pill').forEach(btn => {
+                const isActive = btn.dataset.themeBtn === themeName;
+                btn.classList.toggle('border-cyan-400/80', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('bg-slate-800/90', isActive);
+                btn.classList.toggle('border-slate-700/80', !isActive);
+            });
+            saveConfig();
+        }
+
+        // Apply Light / Dark Mode
+        function applyMode(modeName) {
+            config.mode = modeName === 'light' ? 'light' : 'dark';
+            const root = document.documentElement;
+            if (config.mode === 'light') {
+                root.classList.remove('dark');
+                root.classList.add('light');
+            } else {
+                root.classList.remove('light');
+                root.classList.add('dark');
+            }
+            saveConfig();
+        }
+
+        // Helper: Generate Monogram Initials
+        function getInitials(name) {
+            const parts = (name || 'JD').trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        // Render Main UI
+        function renderUI() {
+            // Profile
+            document.getElementById('profileName').textContent = config.profile.name;
+            document.getElementById('footerName').textContent = config.profile.name;
+            document.getElementById('profileHandle').textContent = config.profile.handle;
+            document.getElementById('profileBio').textContent = config.profile.bio;
+            document.getElementById('profileStatusText').textContent = config.profile.status || 'Online';
+            document.title = `${config.profile.name} | Social Hub`;
+
+            // Avatar (Image URL or Stylish Monogram)
+            const avatarWrapper = document.getElementById('avatarWrapper');
+            if (config.profile.avatarUrl && config.profile.avatarUrl.trim() !== '') {
+                const safeUrl = config.profile.avatarUrl.trim();
+                avatarWrapper.innerHTML = `<img src="${safeUrl}" alt="${config.profile.name}" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display:none;" class="w-full h-full rounded-full bg-gradient-to-br from-slate-800 to-slate-950 items-center justify-center font-display text-2xl sm:text-3xl font-bold accent-text">${getInitials(config.profile.name)}</div>`;
+            } else {
+                avatarWrapper.innerHTML = `<div class="w-full h-full rounded-full bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 flex items-center justify-center font-display text-2xl sm:text-3xl font-bold accent-text tracking-wider">${getInitials(config.profile.name)}</div>`;
+            }
+
+            // Featured Project
+            document.getElementById('featuredTitle').textContent = config.featured.title;
+            document.getElementById('featuredDesc').textContent = config.featured.desc;
+            document.getElementById('featuredCard').href = config.featured.url || '#';
+
+            // Social Links Grid
+            const grid = document.getElementById('linksGrid');
+            grid.innerHTML = '';
+
+            config.links.forEach(link => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 group';
+
+                const mainAnchor = document.createElement('a');
+                mainAnchor.href = link.url || '#';
+                mainAnchor.target = link.id === 'email' ? '_self' : '_blank';
+                mainAnchor.rel = 'noopener noreferrer';
+                mainAnchor.className = 'flex items-center gap-3.5 flex-1 min-w-0';
+
+                mainAnchor.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-center accent-text group-hover:border-cyan-400/70 group-hover:scale-105 transition-all shrink-0 shadow-inner">
+                        ${socialIcons[link.id] || ''}
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-display font-semibold text-sm sm:text-[15px] text-white group-hover:text-cyan-200 transition-colors truncate">${link.name}</div>
+                        <div class="text-xs text-slate-400 truncate">${link.handle || 'Open link'}</div>
+                    </div>
+                `;
+
+                card.appendChild(mainAnchor);
+
+                // Action Button: One-click Copy for Discord & Email, Arrow for others
+                if (link.copyable) {
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.title = `Copy ${link.name}`;
+                    copyBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-[11px] font-medium text-slate-200 hover:text-white hover:border-cyan-400/70 active:scale-95 transition-all shrink-0 flex items-center gap-1';
+                    copyBtn.innerHTML = `
+                        <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span>Copy</span>
+                    `;
+                    copyBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const textToCopy = link.handle || link.url.replace(/^mailto:/i, '');
+                        copyText(textToCopy, `${link.name} copied: ${textToCopy}`);
+                    });
+                    card.appendChild(copyBtn);
+                } else {
+                    const arrow = document.createElement('a');
+                    arrow.href = link.url || '#';
+                    arrow.target = '_blank';
+                    arrow.rel = 'noopener noreferrer';
+                    arrow.className = 'w-8 h-8 rounded-full flex items-center justify-center text-slate-500 group-hover:text-cyan-300 transition-colors shrink-0';
+                    arrow.innerHTML = `
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    `;
+                    card.appendChild(arrow);
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Clipboard Helper (iframe-safe using document.execCommand('copy'))
+        function copyText(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Editor Modal Controls
+        const editorModal = document.getElementById('editorModal');
+
+        function openEditor() {
+            document.getElementById('inputName').value = config.profile.name;
+            document.getElementById('inputHandle').value = config.profile.handle;
+            document.getElementById('inputStatus').value = config.profile.status;
+            document.getElementById('inputAvatar').value = config.profile.avatarUrl || '';
+            document.getElementById('inputBio').value = config.profile.bio;
+
+            document.getElementById('inputFeaturedTitle').value = config.featured.title;
+            document.getElementById('inputFeaturedDesc').value = config.featured.desc;
+            document.getElementById('inputFeaturedUrl').value = config.featured.url;
+
+            const container = document.getElementById('socialInputsContainer');
+            container.innerHTML = '';
+
+            config.links.forEach((link, idx) => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-2xl bg-slate-900/60 border border-slate-800/90 space-y-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                        <span class="accent-text">${socialIcons[link.id] || ''}</span>
+                        <span>${link.name}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input data-link-idx="${idx}" data-field="handle" type="text" value="${link.handle || ''}" placeholder="${link.copyable ? 'Username / Email to copy' : 'Subtitle / @handle'}" class="w-full bg-slate-950/90 border border-slate-700/70 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        <input data-link-idx="${idx}" data-field="url" type="text" value="${link.url || ''}" placeholder="https://..." class="w-full bg-slate-950/90 border border-slate-700/70 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            editorModal.classList.remove('hidden');
+            editorModal.classList.add('flex');
+        }
+
+        function closeEditor() {
+            editorModal.classList.add('hidden');
+            editorModal.classList.remove('flex');
+        }
+
+        // Event Listeners
+        document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+        document.getElementById('quickEditNameBtn').addEventListener('click', openEditor);
+        document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+        document.getElementById('cancelEditorBtn').addEventListener('click', closeEditor);
+
+        editorModal.addEventListener('click', (e) => {
+            if (e.target === editorModal) closeEditor();
+        });
+
+        document.getElementById('editorForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            config.profile.name = document.getElementById('inputName').value.trim() || defaultConfig.profile.name;
+            config.profile.handle = document.getElementById('inputHandle').value.trim();
+            config.profile.status = document.getElementById('inputStatus').value.trim() || 'Online';
+            config.profile.avatarUrl = document.getElementById('inputAvatar').value.trim();
+            config.profile.bio = document.getElementById('inputBio').value.trim();
+
+            config.featured.title = document.getElementById('inputFeaturedTitle').value.trim() || 'Featured Project';
+            config.featured.desc = document.getElementById('inputFeaturedDesc').value.trim();
+            config.featured.url = document.getElementById('inputFeaturedUrl').value.trim() || '#';
+
+            document.querySelectorAll('#socialInputsContainer input').forEach(input => {
+                const idx = Number(input.dataset.linkIdx);
+                const field = input.dataset.field;
+                if (config.links[idx]) {
+                    config.links[idx][field] = input.value.trim();
+                }
+            });
+
+            saveConfig();
+            renderUI();
+            closeEditor();
+            showToast('Profile & links updated!');
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            config = JSON.parse(JSON.stringify(defaultConfig));
+            saveConfig();
+            applyTheme(config.theme);
+            renderUI();
+            closeEditor();
+            showToast('Defaults restored.');
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            copyText(window.location.href, 'Page link copied to clipboard!');
+        });
+
+        document.querySelectorAll('.theme-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyTheme(btn.dataset.themeBtn);
+            });
+        });
+
+        document.getElementById('modeToggleBtn').addEventListener('click', () => {
+            const nextMode = config.mode === 'light' ? 'dark' : 'light';
+            applyMode(nextMode);
+            showToast(nextMode === 'light' ? 'Switched to Light Mode' : 'Switched to Dark Mode');
+        });
+
+        // Initial Boot
+        document.getElementById('year').textContent = new Date().getFullYear();
+        applyMode(config.mode || 'dark');
+        applyTheme(config.theme || 'blue');
+        renderUI();
+    </script>
+</body>
+</html>
